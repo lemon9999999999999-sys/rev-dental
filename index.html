@@ -1577,5 +1577,21 @@ motionKit.scene('contact-arch', () => {
   motionKit.measure(() => motionKit.set(panel, { '--contact-half': `${panel.offsetWidth / 2}px` }));
 });
 </script>
+
+<script id="rev-site-api">
+(function(){var API="https://revtts-txjhnrhh.manus.space/api/v1/s/s1389bd53c8322737";
+window.REV_SITE={key:"s1389bd53c8322737",api:API};
+var L=(document.documentElement.getAttribute("lang")||"en").toLowerCase().indexOf("ar")===0;
+var T=L?{s:"\u062C\u0627\u0631\u064D \u0627\u0644\u0625\u0631\u0633\u0627\u0644...",k:"\u062A\u0645 \u0627\u0644\u0625\u0631\u0633\u0627\u0644 \u0628\u0646\u062C\u0627\u062D.",e:"\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u0625\u0631\u0633\u0627\u0644\u060C \u062D\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649."}:{s:"Sending...",k:"Thank you. We have your request.",e:"Something went wrong, please try again."};
+function send(c,d,cb){var x=new XMLHttpRequest();x.open("POST",API+"/"+c,true);x.setRequestHeader("Content-Type","application/json");x.onreadystatechange=function(){if(x.readyState===4&&cb)cb(x.status>=200&&x.status<300);};x.send(JSON.stringify(d));}
+window.revSend=send;
+var COLS=["appointments"];
+function pick(n){if(n){for(var i=0;i<COLS.length;i++)if(COLS[i]===n)return n;}return "appointments";}
+window.revLoad=function(c,cb){var x=new XMLHttpRequest();x.open("GET",API+"/"+c+"?limit=50",true);x.onreadystatechange=function(){if(x.readyState===4){var r=[];try{r=(JSON.parse(x.responseText)||{}).items||[];}catch(e){}if(cb)cb(r);}};x.send();};
+function hook(f){f.addEventListener("submit",function(ev){var c=f.getAttribute("data-rev-collection")||pick(f.getAttribute("name"));var d={},els=f.elements,i,el;for(i=0;i<els.length;i++){el=els[i];if(!el.name||el.type==="submit")continue;if(el.type==="checkbox"){d[el.name]=el.checked;}else if(el.type==="radio"){if(el.checked)d[el.name]=el.value;}else{d[el.name]=el.value;}}ev.preventDefault();ev.stopPropagation();var b=f.querySelector("[type=submit]"),t=b?b.textContent:"";if(b){b.disabled=true;b.textContent=T.s;}send(c,d,function(ok){if(b){b.disabled=false;b.textContent=t;}var m=f.querySelector(".rev-msg");if(!m){m=document.createElement("div");m.className="rev-msg";m.style.cssText="margin-top:12px;font-size:15px";f.appendChild(m);}m.textContent=ok?T.k:T.e;m.style.color=ok?"#0a7d33":"#b00020";if(ok)f.reset();});},true);}
+
+function init(){var fs=document.getElementsByTagName("form"),i;for(i=0;i<fs.length;i++)hook(fs[i]);}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}})();
+</script>
 </body>
 </html>
